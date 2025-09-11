@@ -48,6 +48,7 @@ validation_loader = DataLoader(validation_data,batch_size = 32, shuffle = False)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 cnn = CNN(len(train_data.classes)).to(device)
 
+
 def cnn_training(epoch=30):
     print("STARTING TRAINING\n")
     loss_function = nn.CrossEntropyLoss()
@@ -114,6 +115,6 @@ def single_test(img_path):
 
     print("Predicted:", train_data.classes[predicted_class])
 
-cnn_training()
-cnn_testing()
-single_test(r"./Vegetable Images/test/Papaya/1198.jpg")
+# cnn_training()
+# cnn_testing()
+single_test(r"C:\Users\Hoang\Downloads\download (1).jpg")

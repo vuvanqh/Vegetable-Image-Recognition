@@ -67,7 +67,7 @@ class CNN(nn.Module):
 
         #AVG POOLING APPROACH - compresses into 1 feature
         self.fc1 = nn.Sequential(
-                   nn.Linear(512, 256),
+                   nn.Linear(512, 128),
                    nn.ReLU(),
                    nn.Dropout(0.3)
         )
@@ -91,7 +91,7 @@ class CNN(nn.Module):
         data = torch.flatten(data, 1)
 
         data = self.fc1(data)
-        data = self.fc2(data)
+        #data = self.fc2(data)
         data = self.fc3(data)
         #data = self.fc4(data)
         return data
